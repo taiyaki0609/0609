@@ -1,5 +1,5 @@
-const form = document.querySelector("#youtube-form");
-const urlInput = document.querySelector("#youtube-url");
+const form = document.querySelector("#content-form");
+const urlInput = document.querySelector("#content-url");
 const result = document.querySelector("#embed-result");
 
 function getYouTubeVideoId(rawUrl) {
@@ -12,11 +12,7 @@ function getYouTubeVideoId(rawUrl) {
   }
 
   const host = url.hostname.toLowerCase().replace(/^www\./, "");
-  const allowedHosts = [
-    "youtube.com",
-    "m.youtube.com",
-    "youtu.be"
-  ];
+  const allowedHosts = ["youtube.com", "m.youtube.com", "youtu.be"];
 
   if (!allowedHosts.includes(host)) {
     return null;
@@ -46,7 +42,7 @@ function showMessage(message, isError = false) {
   paragraph.setAttribute("role", "status");
 
   if (isError) {
-    paragraph.style.color = "#ff9b9b";
+    paragraph.classList.add("error-message");
   }
 
   result.appendChild(paragraph);
@@ -57,7 +53,7 @@ function showYouTubeVideo(videoId) {
 
   const frame = document.createElement("iframe");
   frame.src = `https://www.youtube-nocookie.com/embed/${videoId}`;
-  frame.title = "YouTube video player";
+  frame.title = "YouTube動画プレイヤー";
   frame.loading = "lazy";
   frame.referrerPolicy = "strict-origin-when-cross-origin";
   frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
