@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="動画や投稿を見やすくまとめる、みんなのソーシャルポータル。">
+  <title>SOCIAL GATE</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="SOCIAL GATE ホーム">
+      <span class="brand-mark">S</span>
+      <span>SOCIAL GATE</span>
+    </a>
+    <span class="header-note">みんなのコンテンツポータル</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">YOUR COMMUNITY HUB</p>
+      <h1>好きなコンテンツを、<br><span>ひとつの場所に。</span></h1>
+      <p class="hero-copy">動画や公開投稿をまとめてチェック。お気に入りのコンテンツを見つけよう。</p>
+      <a class="primary-link" href="#add-content">コンテンツを追加する <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <section class="services" aria-labelledby="services-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">EXPLORE</p>
+          <h2 id="services-title">サービスから探す</h2>
+        </div>
+        <p>各サービスの公開コンテンツを楽しもう</p>
+      </div>
+      <div class="service-grid">
+        <a class="service-card youtube" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">
+          <span class="service-icon" aria-hidden="true">▶</span>
+          <span class="service-name">YouTube</span>
+          <span class="service-description">動画・配信</span>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="service-card instagram" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
+          <span class="service-icon" aria-hidden="true">◎</span>
+          <span class="service-name">Instagram</span>
+          <span class="service-description">写真・リール</span>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="service-card x-service" href="https://x.com/" target="_blank" rel="noopener noreferrer">
+          <span class="service-icon" aria-hidden="true">𝕏</span>
+          <span class="service-name">X</span>
+          <span class="service-description">話題・ポスト</span>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="service-card tiktok" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">
+          <span class="service-icon" aria-hidden="true">♪</span>
+          <span class="service-name">TikTok</span>
+          <span class="service-description">ショート動画</span>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="add-section" id="add-content" aria-labelledby="add-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ADD CONTENT</p>
+          <h2 id="add-title">公開コンテンツを表示</h2>
+        </div>
+      </div>
+      <form id="content-form" class="content-form">
+        <label for="content-url">YouTubeの動画URLを貼り付け</label>
+        <div class="input-row">
+          <input id="content-url" name="url" type="url" placeholder="https://www.youtube.com/watch?v=..." required>
+          <button type="submit">表示する</button>
+        </div>
+        <p class="form-help">投稿者が埋め込みを許可している公開動画のみ表示できます。</p>
+      </form>
+      <div id="embed-result" class="embed-result" aria-live="polite">
+        <div class="empty-state">
+          <span aria-hidden="true">＋</span>
+          <p>動画URLを入力すると、ここにプレイヤーが表示されます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="notice">
+      <span class="notice-icon" aria-hidden="true">ⓘ</span>
+      <p><strong>利用について</strong><br>このサイトはコンテンツを整理して表示するためのものです。学校やネットワークで制限されているサービスを回避する機能はありません。元のサービスやネットワークで利用できない場合、埋め込みも表示されないことがあります。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 SOCIAL GATE</span>
+    <span>安全に、楽しく、ルールを守って使おう。</span>
+  </footer>
+</body>
+</html>
