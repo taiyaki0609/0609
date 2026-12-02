@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10152d">
+  <title>タイピングレース 0609</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand-mark">T</div>
+      <div><p class="eyebrow">ONLINE MULTIPLAYER</p><h1>タイピングレース <span>0609</span></h1></div>
+      <div class="online-pill"><i></i> 最大10人</div>
+    </header>
+
+    <section id="entry" class="panel entry-panel">
+      <div class="hero-copy">
+        <p class="eyebrow">TYPE FAST. RACE TO THE FINISH.</p>
+        <h2>入力の速さで、<br><em>1位</em>をつかめ。</h2>
+        <p class="muted">ローマ字で日本語を入力して、友達とリアルタイム対戦！</p>
+      </div>
+      <label class="field-label" for="playerName">プレイヤー名</label>
+      <input id="playerName" maxlength="12" placeholder="名前を入力（12文字まで）" autocomplete="nickname">
+      <div class="entry-actions">
+        <button id="createBtn" class="primary">ルームを作る</button>
+        <div class="join-row">
+          <input id="roomCode" maxlength="6" placeholder="ルームコード">
+          <button id="joinBtn" class="secondary">参加する</button>
+        </div>
+      </div>
+      <p id="entryMessage" class="message" role="status"></p>
+    </section>
+
+    <section id="lobby" class="panel hidden">
+      <div class="section-heading"><div><p class="eyebrow">WAITING ROOM</p><h2>レースロビー</h2></div><button id="leaveBtn" class="text-button">退出する</button></div>
+      <div class="room-code-card"><span>ルームコード</span><strong id="roomCodeLabel">------</strong><button id="copyCodeBtn" class="copy-btn">コピー</button></div>
+      <div id="amountPicker" class="amount-picker">
+        <p class="field-label">文字量を選択</p>
+        <div class="amount-options">
+          <button data-amount="short" class="amount-option"><b>少ない</b><small>短め・スピード勝負</small></button>
+          <button data-amount="normal" class="amount-option selected"><b>普通</b><small>標準の文字量</small></button>
+          <button data-amount="long" class="amount-option"><b>多い</b><small>長文にチャレンジ</small></button>
+        </div>
+      </div>
+      <div class="players-heading"><h3>参加プレイヤー</h3><span id="playerCount">0 / 10人</span></div>
+      <div id="playerList" class="player-list"></div>
+      <p id="lobbyMessage" class="message"></p>
+      <button id="startBtn" class="primary start-button">レース開始</button>
+      <p class="hint">ルーム作成者が開始できます。友達にはルームコードを伝えてね。</p>
+    </section>
+
+    <section id="race" class="panel hidden">
+      <div class="section-heading"><div><p class="eyebrow">LIVE RACE</p><h2 id="raceHeading">レース準備中</h2></div><div id="countdown" class="countdown"></div></div>
+      <div class="track-wrap"><div id="raceTracks" class="race-tracks"></div></div>
+      <div class="typing-card">
+        <p class="field-label">お題（日本語）</p>
+        <p id="japanesePrompt" class="japanese-prompt"></p>
+        <p class="field-label">ローマ字で入力</p>
+        <div id="romajiPrompt" class="romaji-prompt"></div>
+        <input id="typingInput" class="typing-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ここにローマ字で入力..." disabled>
+        <div class="typing-footer"><span id="typingProgress">0%</span><span>正確に入力すると車が進みます</span></div>
+      </div>
+      <div id="resultPanel" class="result-panel hidden"></div>
+      <button id="backToLobbyBtn" class="secondary hidden">ロビーに戻る</button>
+    </section>
+    <footer>0609 TYPING RACE <span>・</span> 楽しく正確にタイピングしよう</footer>
+  </main>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
