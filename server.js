@@ -16,21 +16,21 @@ const MAX_PLAYERS = 10;
 const PROMPTS = {
   short: [
     { jp: "今日はとてもいい天気です。", romaji: "kyouhatotemoiitenkidesu" },
-    { jp: "ゲームをみんなで楽しもう。", romaji: "ge-muwomin'nadetanoshimou" },
-    { jp: "速く正確に入力しよう。", romaji: "hayakuseikakuni'nyuuryokushiyou" },
+    { jp: "ゲームをみんなで楽しもう。", romaji: "geemuwominnadetanoshimou" },
+    { jp: "速く正確に入力しよう。", romaji: "hayakuseikakuninyuuryokushiyou" },
     { jp: "準備ができたら始めよう。", romaji: "junbigadekitarahajimeyou" }
   ],
   normal: [
-    { jp: "放課後に友達と公園で待ち合わせをしました。", romaji: "houkagonitomodachitokouende machiawasewoshimashita".replace(/ /g, "") },
-    { jp: "新しいことに挑戦すると自分の世界が広がります。", romaji: "atarashiikotonichousensurutokojibun no sekai gahirogarimasu".replace(/ /g, "") },
+    { jp: "放課後に友達と公園で待ち合わせをしました。", romaji: "houkagonitomodachitokouendemachiawasewoshimashita" },
+    { jp: "新しいことに挑戦すると自分の世界が広がります。", romaji: "atarashiikotonichousensurutokojibunnosekaigahirogarimasu" },
     { jp: "毎日の小さな努力が大きな成長につながります。", romaji: "mainichinochiisanadoryokugaookinaseichounitsunagarimasu" },
     { jp: "周りの人と協力して最後まで頑張りましょう。", romaji: "mawarinohitotokyouryokushitesaigomadeganbarimashou" }
   ],
   long: [
-    { jp: "休日には少し早起きをして遠くの町まで出かけてみたいと思います。", romaji: "kyuujitsunihasukoshihayaokiwoshit tookunomachimad edekaketemitaito omoimasu".replace(/ /g, "") },
-    { jp: "知らない場所を訪れると今まで気づかなかった発見に出会えることがあります。", romaji: "shiranaibashowotazunerut oimamade kizukanakattahakken ni deaerukoto gaarimasu".replace(/ /g, "") },
-    { jp: "目標を決めて一歩ずつ進んでいけばいつか大きな結果につながるはずです。", romaji: "mokuhyou wokimete ippo zutsu susundeikeba itsuka ookina kekka ni tsunagaruhazudesu".replace(/ /g, "") },
-    { jp: "仲間と一緒に考えたり工夫したりする時間はとても大切な経験になります。", romaji: "nakamatoisshoni kangaetari kufuushitari surujikanha totemo taisetsuna keiken ninarimasu".replace(/ /g, "") }
+    { jp: "休日には少し早起きをして遠くの町まで出かけてみたいと思います。", romaji: "kyuujitsunihasukoshihayaokiwoshitetookunomachimadedekaketemitaitoomoimasu" },
+    { jp: "知らない場所を訪れると今まで気づかなかった発見に出会えることがあります。", romaji: "shiranaibashowotazunerutoimamade kizukanakattahakkennideaerukotogaarimasu".replace(/ /g, "") },
+    { jp: "目標を決めて一歩ずつ進んでいけばいつか大きな結果につながるはずです。", romaji: "mokuhyouokimeteippozutsususundeikeba itsuka ookina kekka ni tsunagaruhazudesu".replace(/ /g, "") },
+    { jp: "仲間と一緒に考えたり工夫したりする時間はとても大切な経験になります。", romaji: "nakamatoisshonikangaetarikufuushitarisurujikanhatotemotaisetsunakeikenninarimasu" }
   ]
 };
 
@@ -87,6 +87,17 @@ io.on("connection", socket => {
     socket.join(code);
     callback({ room: publicRoom(room) });
     broadcastRoom(room);
+  });
+
+  socket.on("room:setAmount", (amount, callback = () => {}) => {
+    const room = [...rooms.values()].find(r => r.players.has(socket.id));
+    if (!room) return callback({ error: "ルームに参加していません。" });
+    if (room.hostId !== socket.id) return callback({ error: "変更できるのはルーム作成者です。" });
+    if (room.status !== "waiting") return callback({ error: "レース開始後は変更できません。" });
+    if (!["short", "normal", "long"].includes(amount)) return callback({ error: "文字量の指定が正しくありません。" });
+    room.amount = amount;
+    broadcastRoom(room);
+    callback({ ok: true });
   });
 
   socket.on("race:start", callback => {
