@@ -51,16 +51,26 @@
       <p class="hint">ルーム作成者が開始できます。友達にはルームコードを伝えてね。</p>
     </section>
 
-    <section id="race" class="panel hidden">
-      <div class="section-heading"><div><p class="eyebrow">LIVE RACE</p><h2 id="raceHeading">レース準備中</h2></div><div id="countdown" class="countdown"></div></div>
-      <div class="track-wrap"><div id="raceTracks" class="race-tracks"></div></div>
-      <div class="typing-card">
-        <p class="field-label">お題（日本語）</p>
-        <p id="japanesePrompt" class="japanese-prompt"></p>
-        <p class="field-label">ローマ字で入力</p>
-        <div id="romajiPrompt" class="romaji-prompt"></div>
-        <input id="typingInput" class="typing-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ここにローマ字で入力..." disabled>
-        <div class="typing-footer"><span id="typingProgress">0%</span><span>正確に入力すると車が進みます</span></div>
+    <section id="race" class="race-screen hidden">
+      <div class="park-sky">
+        <div class="park-building"></div><div class="park-hill hill-one"></div><div class="park-hill hill-two"></div>
+        <div class="tree-line tree-left">🌲　🌲　🌲　🌲　🌲</div><div class="tree-line tree-right">🌲　🌲　🌲　🌲　🌲</div>
+        <div class="park-sign">第1レース</div>
+      </div>
+      <div class="race-course">
+        <div class="prompt-board">
+          <div class="prompt-progress"><span id="typingProgress">0%</span><div class="prompt-progress-track"><i id="promptProgressBar"></i></div></div>
+          <p class="prompt-kana">にほんごローマ字タイピング</p>
+          <h2 id="japanesePrompt" class="japanese-prompt"></h2>
+          <div id="romajiPrompt" class="romaji-prompt"></div>
+          <div class="race-status"><span id="raceHeading">レース準備中</span><strong id="countdown">3</strong></div>
+        </div>
+        <div class="course-lanes"><div id="raceTracks" class="race-tracks"></div></div>
+      </div>
+      <div class="typing-dock">
+        <label for="typingInput">ここにローマ字で入力！</label>
+        <input id="typingInput" class="typing-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="例：kyouhatotemoiitenkidesu" disabled>
+        <span>正確に入力するとキャラクターがゴールへ進みます</span>
       </div>
       <div id="resultPanel" class="result-panel hidden"></div>
       <button id="backToLobbyBtn" class="secondary hidden">ロビーに戻る</button>
