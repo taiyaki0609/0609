@@ -71,10 +71,11 @@ $("joinBtn").addEventListener("click", () => {
 document.querySelectorAll(".amount-option").forEach(btn => btn.addEventListener("click", () => {
   if (!currentRoom || currentRoom.hostId !== myId) return;
   selectedAmount = btn.dataset.amount;
-  currentRoom.amount = selectedAmount;
-  document.querySelectorAll(".amount-option").forEach(b => b.classList.toggle("selected", b === btn));
-  // Difficulty is selected when the room is created; recreate room to apply a changed choice.
-  setMessage("lobbyMessage", "文字量を変更するには、いったん退出して選び直してください。");
+  socket.emit("room:setAmount", selectedAmount, result => {
+    if (result && result.error) return setMessage("lobbyMessage", result.error);
+    setMessage("lobbyMessage", "");
+    document.querySelectorAll(".amount-option").forEach(b => b.classList.toggle("selected", b === btn));
+  });
 }));
 $("startBtn").addEventListener("click", () => {
   socket.emit("race:start", result => { if (result && result.error) setMessage("lobbyMessage", result.error); });
