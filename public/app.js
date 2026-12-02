@@ -109,6 +109,8 @@ function beginRaceView(room) {
   $("typingInput").value = "";
   $("typingInput").disabled = true;
   hasStartedTyping = false;
+  $("typingProgress").textContent = "0%";
+  if ($("promptProgressBar")) $("promptProgressBar").style.width = "0%";
   $("raceHeading").textContent = "まもなくスタート";
   $("japanesePrompt").textContent = room.prompt || "";
   renderRomaji(room.romaji || "", 0);
@@ -130,7 +132,7 @@ function renderRomaji(target, progressChars) {
 }
 function renderTracks(players) {
   $("raceTracks").innerHTML = players.map((p, i) =>
-    '<div class="track-row"><span>' + escapeHtml(p.name) + '</span><div class="track"><div class="track-finish"></div><span class="car" style="left:' + Math.max(2, p.progress * 96) + '%">🏎️</span></div></div>'
+    '<div class="track-row"><span>' + escapeHtml(p.name) + '</span><div class="track"><div class="track-finish"></div><span class="car" style="left:' + Math.max(2, p.progress * 96) + '%">🏃</span></div></div>'
   ).join("");
 }
 function updateRace(room) {
@@ -139,7 +141,9 @@ function updateRace(room) {
   const total = (room.romaji || "").length;
   const typed = me ? Math.round(me.progress * total) : 0;
   renderRomaji(room.romaji || "", typed);
-  $("typingProgress").textContent = Math.round((me ? me.progress : 0) * 100) + "%";
+  const percent = Math.round((me ? me.progress : 0) * 100);
+  $("typingProgress").textContent = percent + "%";
+  if ($("promptProgressBar")) $("promptProgressBar").style.width = percent + "%";
   renderTracks(room.players);
   if (room.status === "finished") {
     $("raceHeading").textContent = "レース終了！";
